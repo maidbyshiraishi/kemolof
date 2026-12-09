@@ -2,17 +2,11 @@ using System;
 
 namespace maid_by_shiraishi.system;
 
-public class IntRingBuffer
+public class IntRingBuffer(int size)
 {
-    private readonly int[] _buffer;
+    private readonly int[] _buffer = new int[size];
     private int _zeroIndex = 0;
-    private readonly int _bufferSize;
-
-    public IntRingBuffer(int size)
-    {
-        _buffer = new int[size];
-        _bufferSize = size;
-    }
+    private readonly int _bufferSize = size;
 
     /// <summary>
     /// キーバッファのコピーを返す

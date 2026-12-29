@@ -15,18 +15,9 @@ public class IntRingBuffer(int size)
     public int[] GetCopy()
     {
         int[] copyBuffer = new int[_bufferSize];
-
-        if (_zeroIndex == 0)
-        {
-            Array.Copy(_buffer, copyBuffer, _bufferSize);
-        }
-        else
-        {
-            int copyBase = _bufferSize - _zeroIndex;
-            Array.Copy(_buffer, _zeroIndex, copyBuffer, 0, copyBase);
-            Array.Copy(_buffer, 0, copyBuffer, copyBase, _zeroIndex);
-        }
-
+        int copyBase = _bufferSize - _zeroIndex;
+        Array.Copy(_buffer, _zeroIndex, copyBuffer, 0, copyBase);
+        Array.Copy(_buffer, 0, copyBuffer, copyBase, _zeroIndex);
         return copyBuffer;
     }
 
